@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Packages | Loving Homes - Dog Boarding Packages Hong Kong</title>
+    <meta name="description" content="Choose from our range of luxury dog boarding packages including Day Package, Classic Package, Premium Package, and custom packages for long stays.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Accessibility Controls -->
+    <div class="top-controls">
+        <button onclick="increaseFont()" aria-label="Increase font size">A+</button>
+        <button onclick="decreaseFont()" aria-label="Decrease font size">A-</button>
+        <button onclick="toggleDarkMode()" aria-label="Toggle dark mode">🌙</button>
+        <button onclick="readSelectedText()" aria-label="Read selected text">🔊</button>
+        <button onclick="stopReading()" aria-label="Stop reading">⏹</button>
+    </div>
+    
+    <!-- Top Bar with Language Switcher -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info-top">
+                <i class="fas fa-phone"></i> +852 1234 5678
+                <i class="fas fa-envelope"></i> info@lovinghomes.com
+            </div>
+            <div class="language-switcher">
+                <a href="packages.html" id="lang-en" class="active">EN</a>
+                <a href="packages-ar.html" id="lang-ar">العربية</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Loving Homes Logo">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="packages.html" class="active">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Title -->
+    <section class="page-header" style="background: linear-gradient(rgba(26,46,64,0.9), rgba(26,46,64,0.9)), url('images/hero-dog.jpg'); background-size: cover;">
+        <div class="container">
+            <h1>Our Packages</h1>
+            <p>Choose the perfect stay for your beloved companion</p>
+        </div>
+    </section>
+    
+    <!-- Packages Comparison Table -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Compare Our Packages</h2>
+                <p>Find the ideal package for your dog's needs</p>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="packages-table">
+                    <thead>
+                        <tr>
+                            <th>Features</th>
+                            <th>Day Package</th>
+                            <th>Classic Package</th>
+                            <th>Premium Package</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Daily Walks</td>
+                            <td>2 walks</td>
+                            <td>3 walks</td>
+                            <td>4 walks/activities</td>
+                        </tr>
+                        <tr>
+                            <td>Outdoor Play Area</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Indoor Play Barn</td>
+                            <td>-</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Private Grass Area</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Grooming Session</td>
+                            <td>-</td>
+                            <td>1 session</td>
+                            <td>2 sessions</td>
+                        </tr>
+                        <tr>
+                            <td>Daily Photos/Updates</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Special Treats</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Agility Course</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Sand Pit Digging</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td>-</td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>Price per day</td>
+                            <td class="price">$300</td>
+                            <td class="price">$500</td>
+                            <td class="price">$800</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Packages Details -->
+    <section class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Package Details</h2>
+                <p>Everything included in each package</p>
+            </div>
+            
+            <div class="packages-grid">
+                <!-- Day Package -->
+                <div class="package-card">
+                    <img src="images/day-package.jpg" alt="Day Package">
+                    <div class="package-content">
+                        <h3>Day Package</h3>
+                        <div class="package-price">$300 <span>/ day</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 2 walks per day</li>
+                            <li><i class="fas fa-check"></i> Outdoor play area access</li>
+                            <li><i class="fas fa-check"></i> Agility course</li>
+                            <li><i class="fas fa-check"></i> Sand pit digging</li>
+                            <li><i class="fas fa-check"></i> Socialization time</li>
+                            <li><i class="fas fa-check"></i> Fresh water always available</li>
+                            <li><i class="fas fa-check"></i> Comfortable resting area</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Book Day Package</a>
+                    </div>
+                </div>
+                
+                <!-- Classic Package -->
+                <div class="package-card featured">
+                    <div class="package-badge">Best Value</div>
+                    <img src="images/classic-package.jpg" alt="Classic Package">
+                    <div class="package-content">
+                        <h3>Classic Package</h3>
+                        <div class="package-price">$500 <span>/ day</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 3 walks per day</li>
+                            <li><i class="fas fa-check"></i> Indoor play barn access</li>
+                            <li><i class="fas fa-check"></i> Outdoor play area</li>
+                            <li><i class="fas fa-check"></i> Relaxation area</li>
+                            <li><i class="fas fa-check"></i> Grooming session (weekly)</li>
+                            <li><i class="fas fa-check"></i> Plush bedding</li>
+                            <li><i class="fas fa-check"></i> TV entertainment</li>
+                            <li><i class="fas fa-check"></i> 2 treats per day</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Book Classic Package</a>
+                    </div>
+                </div>
+                
+                <!-- Premium Package -->
+                <div class="package-card">
+                    <img src="images/premium-package.jpg" alt="Premium Package">
+                    <div class="package-content">
+                        <h3>Premium Package</h3>
+                        <div class="package-price">$800 <span>/ day</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 4 walks/activities daily</li>
+                            <li><i class="fas fa-check"></i> Private grass area</li>
+                            <li><i class="fas fa-check"></i> Daily photos & video updates</li>
+                            <li><i class="fas fa-check"></i> Premium treats (as agreed)</li>
+                            <li><i class="fas fa-check"></i> Forest walks</li>
+                            <li><i class="fas fa-check"></i> Pet monitoring access</li>
+                            <li><i class="fas fa-check"></i> 2 grooming sessions/week</li>
+                            <li><i class="fas fa-check"></i> Luxury suite with TV</li>
+                            <li><i class="fas fa-check"></i> Pickup & drop-off included</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Book Premium Package</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Custom Packages Section -->
+    <section>
+        <div class="container">
+            <div class="custom-packages-grid">
+                <div class="custom-packages-image">
+                    <img src="images/custom-package.jpg" alt="Custom Packages">
+                </div>
+                <div class="custom-packages-content">
+                    <h2>Custom Packages</h2>
+                    <p>For long stays or dogs with special requirements, we offer fully customizable packages tailored to your dog's individual needs.</p>
+                    <p>Whether you need extended boarding, specialized care, or unique accommodations, our team will work with you to create the perfect package.</p>
+                    
+                    <div class="custom-features-box">
+                        <h3>Custom Package Features:</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Flexible duration (weekly/monthly)</li>
+                            <li><i class="fas fa-check"></i> Special dietary accommodations</li>
+                            <li><i class="fas fa-check"></i> Medication administration</li>
+                            <li><i class="fas fa-check"></i> One-on-one attention</li>
+                            <li><i class="fas fa-check"></i> Personalized activities</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="contact.html" class="btn btn-primary">Contact Us for Custom Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our packages</p>
+            </div>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>What's included in the daily walks?</h3>
+                    <p>All walks are conducted by professional handlers in safe, designated areas. Walks last approximately 30-45 minutes and include playtime and bathroom breaks.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Can I upgrade my package?</h3>
+                    <p>Absolutely! You can upgrade your package at any time during your dog's stay. Additional charges will be prorated.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Are there discounts for long stays?</h3>
+                    <p>Yes, we offer special rates for stays of 7 days or more. Contact us for a custom quote for extended stays.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>What if my dog has special needs?</h3>
+                    <p>We specialize in caring for dogs with special needs. Please contact us to discuss your dog's requirements and we'll create a customized care plan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Loving Homes</h4>
+                    <p>Hong Kong's premier luxury dog hotel and resort, providing exceptional care and comfort for your beloved pets.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Packages</h4>
+                    <ul>
+                        <li><a href="packages.html#day">Day Package</a></li>
+                        <li><a href="packages.html#classic">Classic Package</a></li>
+                        <li><a href="packages.html#premium">Premium Package</a></li>
+                        <li><a href="packages.html#custom">Custom Packages</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Happy Paws Street, Hong Kong</li>
+                        <li><i class="fas fa-phone"></i> +852 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@lovinghomes.com</li>
+                        <li><i class="fas fa-clock"></i> Open 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Loving Homes. All rights reserved. | Luxury Dog Hotel Hong Kong</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Font size control
+        let currentFontSize = localStorage.getItem("fontSize") 
+            ? parseInt(localStorage.getItem("fontSize")) 
+            : 16;
+
+        document.body.style.fontSize = currentFontSize + "px";
+
+        // Load dark mode preference
+        window.onload = function() {
+            if (localStorage.getItem("darkMode") === "enabled") {
+                document.body.classList.add("dark-mode");
+            }
+        };
+
+        // Increase font size
+        function increaseFont() {
+            currentFontSize += 2;
+            document.body.style.fontSize = currentFontSize + "px";
+            localStorage.setItem("fontSize", currentFontSize);
+        }
+
+        // Decrease font size
+        function decreaseFont() {
+            if (currentFontSize > 12) {
+                currentFontSize -= 2;
+                document.body.style.fontSize = currentFontSize + "px";
+                localStorage.setItem("fontSize", currentFontSize);
+            }
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("darkMode", "enabled");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+            }
+        }
+
+        // Read selected text
+        function readSelectedText() {
+            const selectedText = window.getSelection().toString();
+            if (selectedText) {
+                const speech = new SpeechSynthesisUtterance(selectedText);
+                speech.lang = /[\u0600-\u06FF]/.test(selectedText) ? "ar-SA" : "en-US";
+                window.speechSynthesis.speak(speech);
+            } else {
+                alert("Please select some text first");
+            }
+        }
+
+        // Stop reading
+        function stopReading() {
+            window.speechSynthesis.cancel();
+        }
+    </script>
+</body>
+</html>

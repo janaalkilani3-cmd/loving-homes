@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Basic Meta Data -->
+    <title>Loving Homes | Luxury Dog Hotel & Resort in Hong Kong</title>
+    <meta name="description" content="Loving Homes offers luxury accommodation, spa, grooming and daycare services for your beloved dogs in Hong Kong. 24/7 veterinary care and professional staff.">
+    <meta name="keywords" content="dog hotel Hong Kong, dog spa, dog grooming, pet resort, dog daycare, luxury dog boarding">
+    <meta name="author" content="Loving Homes">
+    
+    <!-- Open Graph Meta Data -->
+    <meta property="og:title" content="Loving Homes - Luxury Dog Hotel & Resort">
+    <meta property="og:description" content="Experience luxury living for your dog with our premium services including spa, grooming, and 24/7 veterinary care.">
+    <meta property="og:image" content="https://yourdomain.com/images/hero-dog.jpg">
+    <meta property="og:url" content="https://lovinghomes.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Meta Data -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Loving Homes - Luxury Dog Hotel & Resort">
+    <meta name="twitter:description" content="Premium dog hotel services in Hong Kong with spa, grooming and 24/7 care">
+    <meta name="twitter:image" content="https://yourdomain.com/images/hero-dog.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Accessibility Controls -->
+    <div class="top-controls">
+        <button onclick="increaseFont()" aria-label="Increase font size">A+</button>
+        <button onclick="decreaseFont()" aria-label="Decrease font size">A-</button>
+        <button onclick="toggleDarkMode()" aria-label="Toggle dark mode">🌙</button>
+        <button onclick="readSelectedText()" aria-label="Read selected text">🔊</button>
+        <button onclick="stopReading()" aria-label="Stop reading">⏹</button>
+    </div>
+    
+    <!-- Top Bar with Language Switcher -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info-top">
+                <i class="fas fa-phone"></i> +852 1234 5678
+                <i class="fas fa-envelope"></i> info@lovinghomes.com
+            </div>
+            <div class="language-switcher">
+                <a href="index.html" id="lang-en" class="active">EN</a>
+                <a href="ar.html" id="lang-ar">العربية</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header with Logo and Navigation -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Loving Homes Logo">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Video Section -->
+    <section class="hero-video">
+        <video autoplay muted loop playsinline>
+            <source src="videos/hero-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Luxury Living for Your Beloved Dog</h1>
+                <p>Hong Kong's Premier Dog Hotel & Resort</p>
+                <a href="packages.html" class="btn btn-primary">View Packages</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Welcome to Loving Homes</h2>
+                <p>Where your dog deserves the very best care and attention</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/about-dog.jpg" alt="Happy dog at Loving Homes">
+                </div>
+                <div class="about-content">
+                    <h3>A Home Away From Home</h3>
+                    <p>At Loving Homes, we understand that your dog is family. That's why we've created a luxurious paradise where your furry friend can enjoy the ultimate comfort, care, and entertainment.</p>
+                    <p>With 24/7 veterinary care, professional grooming, spacious play areas, and personalized attention, your dog will experience the vacation they deserve.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-dog"></i>
+                            <h4>500+</h4>
+                            <p>Happy Dogs</p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <h4>10+ Years</h4>
+                            <p>Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Premium Services Section -->
+    <section class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Services</h2>
+                <p>Everything your dog needs for a perfect stay</p>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1: Luxury Spa & Grooming -->
+                <div class="service-card">
+                    <img src="images/luxury-spa.jpg" alt="Luxury Dog Spa">
+                    <div class="service-card-content">
+                        <h3>Luxury Spa & Grooming</h3>
+                        <p>Pamper your dog with our premium spa treatments including massage, aromatherapy, and professional grooming.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Professional grooming</li>
+                            <li><i class="fas fa-check"></i> Aromatherapy bath</li>
+                            <li><i class="fas fa-check"></i> Massage therapy</li>
+                            <li><i class="fas fa-check"></i> Nail trimming</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service 2: Outdoor Meadows -->
+                <div class="service-card">
+                    <img src="images/outdoor-meadow.jpg" alt="Outdoor Meadows">
+                    <div class="service-card-content">
+                        <h3>Outdoor Meadows</h3>
+                        <p>Safe and spacious outdoor areas where your dog can run, play, and explore nature.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Secure fencing</li>
+                            <li><i class="fas fa-check"></i> Agility equipment</li>
+                            <li><i class="fas fa-check"></i> Shaded areas</li>
+                            <li><i class="fas fa-check"></i> Water stations</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service 3: Indoor Play Barn -->
+                <div class="service-card">
+                    <img src="images/indoor-play.jpg" alt="Indoor Play Barn">
+                    <div class="service-card-content">
+                        <h3>Indoor Play Barn</h3>
+                        <p>Climate-controlled indoor play area for year-round fun and exercise.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Air conditioned</li>
+                            <li><i class="fas fa-check"></i> Toys and games</li>
+                            <li><i class="fas fa-check"></i> Rest areas</li>
+                            <li><i class="fas fa-check"></i> Socialization</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service 4: 24/7 Veterinary Care -->
+                <div class="service-card">
+                    <img src="images/veterinary.jpg" alt="24/7 Veterinary Care">
+                    <div class="service-card-content">
+                        <h3>24/7 Veterinary Care</h3>
+                        <p>Round-the-clock access to professional veterinary services for peace of mind.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Emergency care</li>
+                            <li><i class="fas fa-check"></i> Regular checkups</li>
+                            <li><i class="fas fa-check"></i> Medication administration</li>
+                            <li><i class="fas fa-check"></i> Health monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="services.html" class="btn">View All Services</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Packages Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Packages</h2>
+                <p>Choose the perfect package for your dog's needs</p>
+            </div>
+            <div class="packages-grid">
+                <!-- Day Package -->
+                <div class="package-card">
+                    <img src="images/day-package.jpg" alt="Day Package">
+                    <div class="package-content">
+                        <h3>Day Package</h3>
+                        <div class="package-price">$300 <span>/ day</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 2 walks per day</li>
+                            <li><i class="fas fa-check"></i> Outdoor play area</li>
+                            <li><i class="fas fa-check"></i> Agility course</li>
+                            <li><i class="fas fa-check"></i> Sand pit digging</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Classic Package -->
+                <div class="package-card featured">
+                    <div class="package-badge">Most Popular</div>
+                    <img src="images/classic-package.jpg" alt="Classic Package">
+                    <div class="package-content">
+                        <h3>Classic Package</h3>
+                        <div class="package-price">$500 <span>/ day</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 3 walks per day</li>
+                            <li><i class="fas fa-check"></i> Indoor play barn</li>
+                            <li><i class="fas fa-check"></i> Relaxation area</li>
+                            <li><i class="fas fa-check"></i> Grooming session</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Premium Package -->
+                <div class="package-card">
+                    <img src="images/premium-package.jpg" alt="Premium Package">
+                    <div class="package-content">
+                        <h3>Premium Package</h3>
+                        <div class="package-price">$800 <span>/ day</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 4 walks/activities</li>
+                            <li><i class="fas fa-check"></i> Private grass area</li>
+                            <li><i class="fas fa-check"></i> Daily photos/updates</li>
+                            <li><i class="fas fa-check"></i> Special treats</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-package-cta">
+                <h3>Need a Custom Package?</h3>
+                <p>For long stays or special requirements, we create personalized packages tailored to your dog's needs.</p>
+                <a href="contact.html" class="btn">Contact Us</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p>Trusted by hundreds of happy dog owners</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"My Labrador Max absolutely loves it here! The staff is amazing and the facilities are top-notch."</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>Sarah Chen</h4>
+                            <p>Max's Mom</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"The 24/7 veterinary care gives me such peace of mind. Best decision for my senior dog."</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>David Wong</h4>
+                            <p>Buddy's Dad</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"The daily photos and updates are so thoughtful. I can see my dog having the time of his life!"</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>Michelle Lee</h4>
+                            <p>Cooper's Mom</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Loving Homes</h4>
+                    <p>Hong Kong's premier luxury dog hotel and resort, providing exceptional care and comfort for your beloved pets.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#spa">Luxury Spa</a></li>
+                        <li><a href="services.html#grooming">Grooming</a></li>
+                        <li><a href="services.html#veterinary">Veterinary Care</a></li>
+                        <li><a href="services.html#outdoor">Outdoor Meadows</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Happy Paws Street, Hong Kong</li>
+                        <li><i class="fas fa-phone"></i> +852 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@lovinghomes.com</li>
+                        <li><i class="fas fa-clock"></i> Open 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Loving Homes. All rights reserved. | Luxury Dog Hotel Hong Kong</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Font size control
+        let currentFontSize = localStorage.getItem("fontSize") 
+            ? parseInt(localStorage.getItem("fontSize")) 
+            : 16;
+
+        document.body.style.fontSize = currentFontSize + "px";
+
+        // Load dark mode preference
+        window.onload = function() {
+            if (localStorage.getItem("darkMode") === "enabled") {
+                document.body.classList.add("dark-mode");
+            }
+        };
+
+        // Increase font size
+        function increaseFont() {
+            currentFontSize += 2;
+            document.body.style.fontSize = currentFontSize + "px";
+            localStorage.setItem("fontSize", currentFontSize);
+        }
+
+        // Decrease font size
+        function decreaseFont() {
+            if (currentFontSize > 12) {
+                currentFontSize -= 2;
+                document.body.style.fontSize = currentFontSize + "px";
+                localStorage.setItem("fontSize", currentFontSize);
+            }
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("darkMode", "enabled");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+            }
+        }
+
+        // Read selected text
+        function readSelectedText() {
+            const selectedText = window.getSelection().toString();
+            if (selectedText) {
+                const speech = new SpeechSynthesisUtterance(selectedText);
+                speech.lang = /[\u0600-\u06FF]/.test(selectedText) ? "ar-SA" : "en-US";
+                window.speechSynthesis.speak(speech);
+            } else {
+                alert("Please select some text first");
+            }
+        }
+
+        // Stop reading
+        function stopReading() {
+            window.speechSynthesis.cancel();
+        }
+    </script>
+</body>
+</html>

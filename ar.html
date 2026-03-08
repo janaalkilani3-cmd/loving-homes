@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Basic Meta Data - Arabic -->
+    <title>لوفينغ هومز | فندق ومنتجع فاخر للكلاب في هونج كونج</title>
+    <meta name="description" content="لوفينغ هومز يقدم إقامة فاخرة، سبا، حلاقة وخدمات رعاية يومية لكلبك الحبيب في هونج كونج. رعاية بييطرية 24/7 وطاقم محترف.">
+    <meta name="keywords" content="فندق كلاب هونج كونج, سبا كلاب, حلاقة كلاب, منتجع حيوانات أليفة, رعاية يومية للكلاب, إقامة فاخرة للكلاب">
+    <meta name="author" content="لوفينغ هومز">
+    
+    <!-- Open Graph Meta Data - Arabic -->
+    <meta property="og:title" content="لوفينغ هومز - فندق ومنتجع فاخر للكلاب">
+    <meta property="og:description" content="استمتع بتجربة فاخرة لكلبك مع خدماتنا المتميزة بما في ذلك السبا والحلاقة والرعاية البيطرية على مدار الساعة.">
+    <meta property="og:image" content="https://yourdomain.com/images/hero-dog.jpg">
+    <meta property="og:url" content="https://lovinghomes.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="arabic">
+    <!-- Accessibility Controls -->
+    <div class="top-controls">
+        <button onclick="increaseFont()" aria-label="تكبير الخط">A+</button>
+        <button onclick="decreaseFont()" aria-label="تصغير الخط">A-</button>
+        <button onclick="toggleDarkMode()" aria-label="الوضع الداكن">🌙</button>
+        <button onclick="readSelectedText()" aria-label="قراءة النص">🔊</button>
+        <button onclick="stopReading()" aria-label="إيقاف القراءة">⏹</button>
+    </div>
+    
+    <!-- Top Bar with Language Switcher -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info-top">
+                <i class="fas fa-phone"></i> +852 1234 5678
+                <i class="fas fa-envelope"></i> info@lovinghomes.com
+            </div>
+            <div class="language-switcher">
+                <a href="index.html" id="lang-en">EN</a>
+                <a href="ar.html" id="lang-ar" class="active">العربية</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header with Logo and Navigation -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="لوفينغ هومز - الشعار">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="ar.html" class="active">الرئيسية</a></li>
+                    <li><a href="services-ar.html">الخدمات</a></li>
+                    <li><a href="packages-ar.html">الباقات</a></li>
+                    <li><a href="contact-ar.html">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Video Section -->
+    <section class="hero-video">
+        <video autoplay muted loop playsinline>
+            <source src="videos/hero-video.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو
+        </video>
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>حياة فاخرة لكلبك الحبيب</h1>
+                <p>أفخم فندق ومنتجع للكلاب في هونج كونج</p>
+                <a href="packages-ar.html" class="btn btn-primary">تصفح الباقات</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>مرحباً بكم في لوفينغ هومز</h2>
+                <p>حيث يستحق كلبك أفضل رعاية واهتمام</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/about-dog.jpg" alt="كلب سعيد في لوفينغ هومز">
+                </div>
+                <div class="about-content">
+                    <h3>بيت بعيد عن البيت</h3>
+                    <p>في لوفينغ هومز، نحن ندرك أن كلبك هو فرد من العائلة. لهذا خلقنا له جنة فاخرة حيث يمكن لصديقك الفروي الاستمتاع بأقصى درجات الراحة والاهتمام والتسلية.</p>
+                    <p>مع رعاية بيطرية على مدار الساعة، خدمات حلاقة احترافية، مساحات لعب واسعة، واهتمام شخصي، سيحظى كلبك بالإجازة التي يستحقها.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-dog"></i>
+                            <h4>+500</h4>
+                            <p>كلب سعيد</p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <h4>+10 سنوات</h4>
+                            <p>خبرة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Premium Services Section -->
+    <section class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتنا المتميزة</h2>
+                <p>كل ما يحتاجه كلبك لإقامة مثالية</p>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1: Luxury Spa & Grooming -->
+                <div class="service-card">
+                    <img src="images/luxury-spa.jpg" alt="سبا فاخر للكلاب">
+                    <div class="service-card-content">
+                        <h3>سبا وحلاقة فاخرة</h3>
+                        <p>دلل كلبك مع علاجات السبا الفاخرة بما في ذلك المساج والعلاج بالروائح والحلاقة الاحترافية.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> حلاقة احترافية</li>
+                            <li><i class="fas fa-check"></i> حمام بالروائح العطرية</li>
+                            <li><i class="fas fa-check"></i> علاج بالمساج</li>
+                            <li><i class="fas fa-check"></i> تقليم الأظافر</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service 2: Outdoor Meadows -->
+                <div class="service-card">
+                    <img src="images/outdoor-meadow.jpg" alt="مراعي خارجية">
+                    <div class="service-card-content">
+                        <h3>مراعي خارجية</h3>
+                        <p>مساحات خارجية آمنة وواسعة حيث يمكن لكلبك الجري واللعب واستكشاف الطبيعة.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> أسوار آمنة</li>
+                            <li><i class="fas fa-check"></i> معدات رشاقة</li>
+                            <li><i class="fas fa-check"></i> مناطق مظللة</li>
+                            <li><i class="fas fa-check"></i> محطات مياه</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service 3: Indoor Play Barn -->
+                <div class="service-card">
+                    <img src="images/indoor-play.jpg" alt="حظيرة لعب داخلية">
+                    <div class="service-card-content">
+                        <h3>حظيرة لعب داخلية</h3>
+                        <p>منطقة لعب داخلية مكيفة للعب والمرح طوال العام.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> تكييف هواء</li>
+                            <li><i class="fas fa-check"></i> ألعاب ومسليات</li>
+                            <li><i class="fas fa-check"></i> مناطق استرخاء</li>
+                            <li><i class="fas fa-check"></i> تواصل اجتماعي</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service 4: 24/7 Veterinary Care -->
+                <div class="service-card">
+                    <img src="images/veterinary.jpg" alt="رعاية بيطرية 24 ساعة">
+                    <div class="service-card-content">
+                        <h3>رعاية بيطرية 24/7</h3>
+                        <p>وصول على مدار الساعة لخدمات بيطرية احترافية لراحة بالك.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> رعاية طارئة</li>
+                            <li><i class="fas fa-check"></i> فحوصات دورية</li>
+                            <li><i class="fas fa-check"></i> إعطاء الأدوية</li>
+                            <li><i class="fas fa-check"></i> متابعة صحية</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="services-ar.html" class="btn">عرض كل الخدمات</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Packages Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>باقاتنا</h2>
+                <p>اختر الباقة المثالية لاحتياجات كلبك</p>
+            </div>
+            <div class="packages-grid">
+                <!-- Day Package -->
+                <div class="package-card">
+                    <img src="images/day-package.jpg" alt="باقة اليوم">
+                    <div class="package-content">
+                        <h3>باقة اليوم</h3>
+                        <div class="package-price">$300 <span>/ اليوم</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> مشيين يومياً</li>
+                            <li><i class="fas fa-check"></i> منطقة لعب خارجية</li>
+                            <li><i class="fas fa-check"></i> مسار رشاقة</li>
+                            <li><i class="fas fa-check"></i> حفر في الرمل</li>
+                        </ul>
+                        <a href="contact-ar.html" class="btn btn-primary">احجز الآن</a>
+                    </div>
+                </div>
+                
+                <!-- Classic Package -->
+                <div class="package-card featured">
+                    <div class="package-badge">الأكثر طلباً</div>
+                    <img src="images/classic-package.jpg" alt="الباقة الكلاسيكية">
+                    <div class="package-content">
+                        <h3>الباقة الكلاسيكية</h3>
+                        <div class="package-price">$500 <span>/ اليوم</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 3 مشيات يومياً</li>
+                            <li><i class="fas fa-check"></i> حظيرة لعب داخلية</li>
+                            <li><i class="fas fa-check"></i> منطقة استرخاء</li>
+                            <li><i class="fas fa-check"></i> جلسة حلاقة</li>
+                        </ul>
+                        <a href="contact-ar.html" class="btn btn-primary">احجز الآن</a>
+                    </div>
+                </div>
+                
+                <!-- Premium Package -->
+                <div class="package-card">
+                    <img src="images/premium-package.jpg" alt="الباقة المميزة">
+                    <div class="package-content">
+                        <h3>الباقة المميزة</h3>
+                        <div class="package-price">$800 <span>/ اليوم</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 4 مشيات/أنشطة</li>
+                            <li><i class="fas fa-check"></i> مساحة عشب خاصة</li>
+                            <li><i class="fas fa-check"></i> صور/تحديثات يومية</li>
+                            <li><i class="fas fa-check"></i> مكافآت خاصة</li>
+                        </ul>
+                        <a href="contact-ar.html" class="btn btn-primary">احجز الآن</a>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-package-cta">
+                <h3>تحتاج باقة مخصصة؟</h3>
+                <p>لإقامات طويلة أو متطلبات خاصة، نصنع باقات مخصصة تناسب احتياجات كلبك.</p>
+                <a href="contact-ar.html" class="btn">اتصل بنا</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>ماذا يقول عملاؤنا</h2>
+                <p>موثوق من مئات أصحاب الكلاب السعداء</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"كلبي ماكس يحب هذا المكان! الطاقم رائع والمرافق من الدرجة الأولى."</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>سارة تشين</h4>
+                            <p>أم ماكس</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"الرعاية البيطرية على مدار الساعة تمنحني راحة البال. أفضل قرار لكلبي الكبير."</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>ديفيد وونغ</h4>
+                            <p>أب بودي</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"الصور والتحديثات اليومية فكرة رائعة. أستطيع رؤية كلبي يقضي أجمل الأوقات!"</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>ميشيل لي</h4>
+                            <p>أم كوبر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>لوفينغ هومز</h4>
+                    <p>أفخم فندق ومنتجع للكلاب في هونج كونج، نقدم رعاية استثنائية وراحة لكلابك الحبيبة.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="ar.html">الرئيسية</a></li>
+                        <li><a href="services-ar.html">الخدمات</a></li>
+                        <li><a href="packages-ar.html">الباقات</a></li>
+                        <li><a href="contact-ar.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>الخدمات</h4>
+                    <ul>
+                        <li><a href="services-ar.html#spa">سبا فاخر</a></li>
+                        <li><a href="services-ar.html#grooming">حلاقة</a></li>
+                        <li><a href="services-ar.html#veterinary">رعاية بيطرية</a></li>
+                        <li><a href="services-ar.html#outdoor">مراعي خارجية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>معلومات الاتصال</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 شارع الكلاب السعيدة، هونج كونج</li>
+                        <li><i class="fas fa-phone"></i> +852 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@lovinghomes.com</li>
+                        <li><i class="fas fa-clock"></i> مفتوح 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 لوفينغ هومز. جميع الحقوق محفوظة | فندق كلاب فاخر هونج كونج</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Font size control
+        let currentFontSize = localStorage.getItem("fontSize") 
+            ? parseInt(localStorage.getItem("fontSize")) 
+            : 16;
+
+        document.body.style.fontSize = currentFontSize + "px";
+
+        // Load dark mode preference
+        window.onload = function() {
+            if (localStorage.getItem("darkMode") === "enabled") {
+                document.body.classList.add("dark-mode");
+            }
+        };
+
+        // Increase font size
+        function increaseFont() {
+            currentFontSize += 2;
+            document.body.style.fontSize = currentFontSize + "px";
+            localStorage.setItem("fontSize", currentFontSize);
+        }
+
+        // Decrease font size
+        function decreaseFont() {
+            if (currentFontSize > 12) {
+                currentFontSize -= 2;
+                document.body.style.fontSize = currentFontSize + "px";
+                localStorage.setItem("fontSize", currentFontSize);
+            }
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("darkMode", "enabled");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+            }
+        }
+
+        // Read selected text
+        function readSelectedText() {
+            const selectedText = window.getSelection().toString();
+            if (selectedText) {
+                const speech = new SpeechSynthesisUtterance(selectedText);
+                speech.lang = "ar-SA";
+                window.speechSynthesis.speak(speech);
+            } else {
+                alert("حدد النص أولاً");
+            }
+        }
+
+        // Stop reading
+        function stopReading() {
+            window.speechSynthesis.cancel();
+        }
+    </script>
+    <script src="https://code.responsivevoice.org/responsivevoice.js"></script>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Loving Homes - Dog Hotel Hong Kong</title>
+    <meta name="description" content="Contact Loving Homes for bookings, inquiries, or to schedule a tour of our luxury dog hotel facility in Hong Kong.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Add popup styles -->
+    <style>
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+            direction: ltr;
+        }
+
+        body.dark-mode .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid #444;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #ffd700;
+        }
+
+        .modal-header i {
+            font-size: 50px;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .booking-details {
+            margin: 20px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .detail-value {
+            color: white;
+        }
+
+        .price-calculation {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .total-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd700;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .modal-close:hover {
+            color: #ffd700;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-confirm {
+            background: #ffd700;
+            color: #333;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn-confirm:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        .btn-pdf {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn-pdf:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Accessibility Controls -->
+    <div class="top-controls">
+        <button onclick="increaseFont()" aria-label="Increase font size">A+</button>
+        <button onclick="decreaseFont()" aria-label="Decrease font size">A-</button>
+        <button onclick="toggleDarkMode()" aria-label="Toggle dark mode">🌙</button>
+        <button onclick="readSelectedText()" aria-label="Read selected text">🔊</button>
+        <button onclick="stopReading()" aria-label="Stop reading">⏹</button>
+    </div>
+    
+    <!-- Top Bar with Language Switcher -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info-top">
+                <i class="fas fa-phone"></i> +852 1234 5678
+                <i class="fas fa-envelope"></i> info@lovinghomes.com
+            </div>
+            <div class="language-switcher">
+                <a href="contact.html" id="lang-en" class="active">EN</a>
+                <a href="contact-ar.html" id="lang-ar">العربية</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Loving Homes Logo">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Title -->
+    <section class="page-header" style="background: linear-gradient(rgba(183,110,99,0.9), rgba(183,110,99,0.9)), url('images/contact-dog.jpg'); background-size: cover;">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We're here to answer all your questions and help your dog experience luxury living</p>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Have questions about our services or want to book a package? We're here to help!</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>123 Happy Paws Street<br>Hong Kong</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+852 1234 5678<br>24/7 Available</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>info@lovinghomes.com<br>bookings@lovinghomes.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Opening Hours</h4>
+                                <p>Monday - Sunday: 24/7<br>Open all year round</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-media">
+                        <h4>Follow Us</h4>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    
+                    <form onsubmit="sendForm(event)">
+                        <div class="form-group">
+                            <input type="text" id="contact-name" name="name" placeholder="Your Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" id="contact-email" name="email" placeholder="Your Email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="tel" id="contact-phone" name="phone" placeholder="Phone Number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <select id="contact-service" name="service">
+                                <option value="">Select Service Interested In</option>
+                                <option value="boarding">Boarding</option>
+                                <option value="spa">Spa & Grooming</option>
+                                <option value="daycare">Daycare</option>
+                                <option value="veterinary">Veterinary</option>
+                                <option value="custom">Custom Package</option>
+                                <option value="tour">Schedule a Tour</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea id="contact-message" name="message" placeholder="Your Message" required rows="5"></textarea>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="terms" required>
+                                <span>I agree to the terms and conditions</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="map-section">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29527.25376877305!2d114.1697!3d22.3193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDE5JzE5LjUiTiAxMTTCsDEwJzEwLjkiRQ!5e0!3m2!1sen!2shk!4v1620000000000!5m2!1sen!2shk" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy"
+                title="Loving Homes Location">
+        </iframe>
+    </section>
+    
+    <!-- Quick Booking Section -->
+    <section class="quick-booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quick Booking Inquiry</h2>
+                <p>Tell us about your dog and we'll get back to you within 24 hours</p>
+            </div>
+            
+            <div class="booking-form-container">
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="quick-name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="quick-email" name="email" placeholder="Your Email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="quick-dogname" name="dog_name" placeholder="Dog's Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="quick-breed" name="breed" placeholder="Dog's Breed">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="date" id="quick-checkin" name="checkin" placeholder="Check-in Date" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="quick-checkout" name="checkout" placeholder="Check-out Date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <select id="quick-package" name="package" required>
+                            <option value="">Select Package</option>
+                            <option value="day">Day Package ($300/day)</option>
+                            <option value="classic">Classic Package ($500/day)</option>
+                            <option value="premium">Premium Package ($800/day)</option>
+                            <option value="custom">Custom Package</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="quick-requirements" name="requirements" placeholder="Special Requirements or Questions" rows="4"></textarea>
+                    </div>
+                    
+                    <button type="button" onclick="showBookingPopup()" class="btn btn-primary">View Booking Details</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal Popup -->
+    <div id="bookingModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            
+            <div class="modal-header">
+                <i class="fas fa-paw"></i>
+                <h2>Booking Confirmation</h2>
+                <p>Your dog's booking details at Loving Homes</p>
+            </div>
+            
+            <div class="booking-details" id="bookingDetails">
+                <!-- Details will be filled by JavaScript -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-confirm" onclick="confirmBooking()">Confirm Booking</button>
+                <button class="btn-pdf" onclick="downloadPDF()">
+                    <i class="fas fa-file-pdf"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Loving Homes</h4>
+                    <p>Hong Kong's premier luxury dog hotel and resort, providing exceptional care and comfort for your beloved pets.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#spa">Luxury Spa</a></li>
+                        <li><a href="services.html#grooming">Grooming</a></li>
+                        <li><a href="services.html#veterinary">Veterinary Care</a></li>
+                        <li><a href="services.html#outdoor">Outdoor Meadows</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Happy Paws Street, Hong Kong</li>
+                        <li><i class="fas fa-phone"></i> +852 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@lovinghomes.com</li>
+                        <li><i class="fas fa-clock"></i> Open 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Loving Homes. All rights reserved. | Luxury Dog Hotel Hong Kong</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Font size control
+        let currentFontSize = localStorage.getItem("fontSize") 
+            ? parseInt(localStorage.getItem("fontSize")) 
+            : 16;
+
+        document.body.style.fontSize = currentFontSize + "px";
+
+        // Load dark mode preference
+        window.onload = function() {
+            if (localStorage.getItem("darkMode") === "enabled") {
+                document.body.classList.add("dark-mode");
+            }
+        };
+
+        // Increase font size
+        function increaseFont() {
+            currentFontSize += 2;
+            document.body.style.fontSize = currentFontSize + "px";
+            localStorage.setItem("fontSize", currentFontSize);
+        }
+
+        // Decrease font size
+        function decreaseFont() {
+            if (currentFontSize > 12) {
+                currentFontSize -= 2;
+                document.body.style.fontSize = currentFontSize + "px";
+                localStorage.setItem("fontSize", currentFontSize);
+            }
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("darkMode", "enabled");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+            }
+        }
+
+        // Read selected text
+        function readSelectedText() {
+            const selectedText = window.getSelection().toString();
+            if (selectedText) {
+                const speech = new SpeechSynthesisUtterance(selectedText);
+                speech.lang = /[\u0600-\u06FF]/.test(selectedText) ? "ar-SA" : "en-US";
+                window.speechSynthesis.speak(speech);
+            } else {
+                alert("Please select some text first");
+            }
+        }
+
+        // Stop reading
+        function stopReading() {
+            window.speechSynthesis.cancel();
+        }
+
+        // Send form function
+        function sendForm(event) {
+            event.preventDefault();
+            alert("Your message has been sent successfully!");
+        }
+
+        // Function to show booking popup
+        function showBookingPopup() {
+            // Check required fields
+            const name = document.getElementById('quick-name').value;
+            const email = document.getElementById('quick-email').value;
+            const dogName = document.getElementById('quick-dogname').value;
+            const breed = document.getElementById('quick-breed').value || 'Not specified';
+            const checkin = document.getElementById('quick-checkin').value;
+            const checkout = document.getElementById('quick-checkout').value;
+            const packageSelect = document.getElementById('quick-package');
+            const selectedPackage = packageSelect.options[packageSelect.selectedIndex].text;
+            const requirements = document.getElementById('quick-requirements').value || 'None';
+
+            if (!name || !email || !dogName || !checkin || !checkout || !packageSelect.value) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Calculate number of days and price
+            const startDate = new Date(checkin);
+            const endDate = new Date(checkout);
+            const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+            
+            // Calculate price based on selected package
+            let pricePerDay = 0;
+            if (packageSelect.value === 'day') pricePerDay = 300;
+            else if (packageSelect.value === 'classic') pricePerDay = 500;
+            else if (packageSelect.value === 'premium') pricePerDay = 800;
+            else pricePerDay = 400; // Default price for custom package
+            
+            const totalPrice = days * pricePerDay;
+
+            // Create popup content
+            const bookingDetails = `
+                <div class="detail-row">
+                    <span class="detail-label">👤 Name:</span>
+                    <span class="detail-value">${name}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📧 Email:</span>
+                    <span class="detail-value">${email}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🐕 Dog's Name:</span>
+                    <span class="detail-value">${dogName}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🐕 Breed:</span>
+                    <span class="detail-value">${breed}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📅 Check-in Date:</span>
+                    <span class="detail-value">${checkin}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📅 Check-out Date:</span>
+                    <span class="detail-value">${checkout}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📦 Package:</span>
+                    <span class="detail-value">${selectedPackage}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">✏️ Special Requirements:</span>
+                    <span class="detail-value">${requirements}</span>
+                </div>
+                
+                <div class="price-calculation">
+                    <h4 style="color: #ffd700; margin-bottom: 15px;">Price Details:</h4>
+                    <div class="price-row">
+                        <span>Number of days:</span>
+                        <span>${days} day${days > 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Price per day:</span>
+                        <span>$${pricePerDay}</span>
+                    </div>
+                    <div class="total-price">
+                        <span>Total:</span>
+                        <span>$${totalPrice}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('bookingDetails').innerHTML = bookingDetails;
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        // Function to close popup
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        // Function to confirm booking
+        function confirmBooking() {
+            alert('Booking confirmed successfully! We will contact you soon.');
+            closeModal();
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Function to download PDF
+        function downloadPDF() {
+            alert('Downloading PDF...');
+            // Here you can add PDF generation code
+        }
+
+        // Close popup when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

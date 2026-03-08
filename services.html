@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Loving Homes - Luxury Dog Services Hong Kong</title>
+    <meta name="description" content="Explore our premium dog services including luxury spa, grooming, outdoor meadows, indoor play barn, and 24/7 veterinary care at Loving Homes Hong Kong.">
+    
+    <!-- نفس الروابط والميتا داتا من index.html -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-controls">
+  <button onclick="increaseFont()">A+</button>
+  <button onclick="decreaseFont()">A-</button>
+  <button onclick="toggleDarkMode()">🌙</button>
+  <button onclick="readSelectedText()">🔊</button>
+  <button onclick="stopReading()">⏹</button>
+</div>
+    <!-- الشريط العلوي مع مغير اللغة -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info-top">
+                <i class="fas fa-phone"></i> +852 1234 5678
+                <i class="fas fa-envelope"></i> info@lovinghomes.com
+            </div>
+            <div class="language-switcher">
+                <a href="services.html" id="lang-en" class="active">EN</a>
+                <a href="services-ar.html" id="lang-ar">العربية</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Loving Homes Logo">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- صفحة الخدمات -->
+    <section style="padding-top: 50px;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Services</h2>
+                <p>Luxury care and comfort for your beloved companion</p>
+            </div>
+            <!-- Video Section -->
+<section class="video-section">
+    <div class="container" style="text-align:center; margin-top:40px;">
+        <h3>See Our Dog Hotel Atmosphere</h3>
+        <p>A short look inside Loving Homes</p>
+
+        <div class="video-box">
+            <iframe width="315" height="560"
+                src="https://www.youtube.com/embed/0mv79cc-K6c"
+                title="Loving Homes Dog Hotel"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+            <!-- قائمة الخدمات كاملة -->
+            <div class="services-grid" style="margin-top: 50px;">
+                <!-- صالون حلاقة ومنتجع -->
+                <div class="service-card" id="spa">
+                    <img src="images/luxury-spa.jpg" alt="Luxury Spa & Grooming">
+                    <div class="service-card-content">
+                        <h3>Luxury Spa & Grooming</h3>
+                        <p>Experience ultimate pampering with our comprehensive spa and grooming services.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Professional grooming & styling</li>
+                            <li><i class="fas fa-check"></i> Aromatherapy baths</li>
+                            <li><i class="fas fa-check"></i> Massage therapy</li>
+                            <li><i class="fas fa-check"></i> Nail trimming & paw care</li>
+                            <li><i class="fas fa-check"></i> Teeth cleaning</li>
+                            <li><i class="fas fa-check"></i> De-shedding treatments</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- غرف مزودة بتدفئة تحت الأرضية -->
+                <div class="service-card">
+                    <img src="images/heated-rooms.jpg" alt="Heated & Cooled Rooms">
+                    <div class="service-card-content">
+                        <h3>Climate Controlled Suites</h3>
+                        <p>Luxurious rooms with underfloor heating/cooling for ultimate comfort.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Underfloor heating</li>
+                            <li><i class="fas fa-check"></i> Air conditioning</li>
+                            <li><i class="fas fa-check"></i> Flat-screen TV</li>
+                            <li><i class="fas fa-check"></i> Orthopedic beds</li>
+                            <li><i class="fas fa-check"></i> Calming music</li>
+                            <li><i class="fas fa-check"></i> 24/7 climate control</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- خدمة التوصيل من وإلى المكان -->
+                <div class="service-card">
+                    <img src="images/pickup-service.jpg" alt="Pickup & Drop-off Service">
+                    <div class="service-card-content">
+                        <h3>Pickup & Drop-off Service</h3>
+                        <p>Convenient transportation service for your dog's comfort and your convenience.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Luxury pet-friendly vehicles</li>
+                            <li><i class="fas fa-check"></i> Professional handlers</li>
+                            <li><i class="fas fa-check"></i> GPS tracked</li>
+                            <li><i class="fas fa-check"></i> Climate controlled</li>
+                            <li><i class="fas fa-check"></i> Door-to-door service</li>
+                            <li><i class="fas fa-check"></i> Flexible scheduling</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- مراعي خارجية آمنة -->
+                <div class="service-card" id="outdoor">
+                    <img src="images/outdoor-meadow.jpg" alt="Secure Outdoor Meadows">
+                    <div class="service-card-content">
+                        <h3>Secure Outdoor Meadows</h3>
+                        <p>Safe, spacious outdoor areas for running, playing, and exploring.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> 2-acre secure meadows</li>
+                            <li><i class="fas fa-check"></i> Agility equipment</li>
+                            <li><i class="fas fa-check"></i> Shaded rest areas</li>
+                            <li><i class="fas fa-check"></i> Fresh water stations</li>
+                            <li><i class="fas fa-check"></i> Supervised play</li>
+                            <li><i class="fas fa-check"></i> Sand pit for digging</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- خدمات بيطرية 24 ساعة -->
+                <div class="service-card" id="veterinary">
+                    <img src="images/veterinary.jpg" alt="24/7 Veterinary Services">
+                    <div class="service-card-content">
+                        <h3>24/7 Veterinary Services</h3>
+                        <p>Round-the-clock professional veterinary care for your peace of mind.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> On-call veterinarians</li>
+                            <li><i class="fas fa-check"></i> Emergency care</li>
+                            <li><i class="fas fa-check"></i> Regular health checks</li>
+                            <li><i class="fas fa-check"></i> Medication administration</li>
+                            <li><i class="fas fa-check"></i> Vaccination updates</li>
+                            <li><i class="fas fa-check"></i> Health monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- حظيرة لعب داخلية -->
+                <div class="service-card" id="indoor">
+                    <img src="images/indoor-play.jpg" alt="Indoor Play Barn">
+                    <div class="service-card-content">
+                        <h3>Indoor Play Barn</h3>
+                        <p>Climate-controlled indoor facility for year-round fun and exercise.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> 5000 sq ft play area</li>
+                            <li><i class="fas fa-check"></i> Air conditioned</li>
+                            <li><i class="fas fa-check"></i> Variety of toys</li>
+                            <li><i class="fas fa-check"></i> Climbing structures</li>
+                            <li><i class="fas fa-check"></i> Rest pods</li>
+                            <li><i class="fas fa-check"></i> Socialization sessions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- مساحة عشب خاصة -->
+                <div class="service-card">
+                    <img src="images/private-grass.jpg" alt="Private Grass Area">
+                    <div class="service-card-content">
+                        <h3>Private Grass Area</h3>
+                        <p>Exclusive private outdoor space for dogs who prefer solitude or have special needs.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Fully enclosed</li>
+                            <li><i class="fas fa-check"></i> Artificial turf</li>
+                            <li><i class="fas fa-check"></i> Shaded pergola</li>
+                            <li><i class="fas fa-check"></i> Water feature</li>
+                            <li><i class="fas fa-check"></i> Privacy guaranteed</li>
+                            <li><i class="fas fa-check"></i> Available 24/7</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- التمشية في الغابات -->
+                <div class="service-card">
+                    <img src="images/forest-walks.jpg" alt="Forest Walks">
+                    <div class="service-card-content">
+                        <h3>Forest Walking Trails</h3>
+                        <p>Guided walks through beautiful nearby forests for exercise and exploration.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Professional handlers</li>
+                            <li><i class="fas fa-check"></i> Small group walks</li>
+                            <li><i class="fas fa-check"></i> Nature exploration</li>
+                            <li><i class="fas fa-check"></i> Photography included</li>
+                            <li><i class="fas fa-check"></i> Water breaks</li>
+                            <li><i class="fas fa-check"></i> Trail variety</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- مراقبة الحيوانات الأليفة -->
+                <div class="service-card">
+                    <img src="images/pet-monitoring.jpg" alt="Pet Monitoring">
+                    <div class="service-card-content">
+                        <h3>24/7 Pet Monitoring</h3>
+                        <p>Round-the-clock surveillance and monitoring for complete peace of mind.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Live camera access</li>
+                            <li><i class="fas fa-check"></i> Motion sensors</li>
+                            <li><i class="fas fa-check"></i> Temperature monitoring</li>
+                            <li><i class="fas fa-check"></i> Night vision</li>
+                            <li><i class="fas fa-check"></i> Staff supervision</li>
+                            <li><i class="fas fa-check"></i> Instant alerts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم اتصل بنا للاستفسار -->
+    <section style="background: linear-gradient(135deg, var(--beige), var(--white));">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to pamper your dog?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Contact us today to book our premium services or schedule a tour of our facility.
+            </p>
+            <a href="contact.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 15px 40px;">Contact Us Now</a>
+        </div>
+    </section>
+    
+    <!-- الفوتر (نفس الفوتر من index.html) -->
+    <footer>
+        <!-- نفس محتوى الفوتر -->
+    </footer>
+    
+<script>
+let currentFontSize = localStorage.getItem("fontSize") 
+  ? parseInt(localStorage.getItem("fontSize")) 
+  : 16;
+
+document.body.style.fontSize = currentFontSize + "px";
+
+// عند تحميل الصفحة يفعل الوضع المحفوظ
+window.onload = function() {
+  if (localStorage.getItem("darkMode") === "enabled") {
+    document.body.classList.add("dark-mode");
+  }
+};
+
+// تكبير الخط
+function increaseFont() {
+  currentFontSize += 2;
+  document.body.style.fontSize = currentFontSize + "px";
+  localStorage.setItem("fontSize", currentFontSize);
+}
+
+// تصغير الخط
+function decreaseFont() {
+  if (currentFontSize > 12) {
+    currentFontSize -= 2;
+    document.body.style.fontSize = currentFontSize + "px";
+    localStorage.setItem("fontSize", currentFontSize);
+  }
+}
+
+// الوضع الداكن
+function toggleDarkMode() {
+  document.body.classList.toggle("dark-mode");
+  if (document.body.classList.contains("dark-mode")) {
+    localStorage.setItem("darkMode", "enabled");
+  } else {
+    localStorage.setItem("darkMode", "disabled");
+  }
+}
+
+// قراءة النص المحدد
+function readSelectedText() {
+  const selectedText = window.getSelection().toString();
+  if (selectedText) {
+    const speech = new SpeechSynthesisUtterance(selectedText);
+    speech.lang = /[\u0600-\u06FF]/.test(selectedText) ? "ar-SA" : "en-US";
+    window.speechSynthesis.speak(speech);
+  } else {
+    alert("حددي النص أولاً");
+  }
+}
+
+// إيقاف القراءة
+function stopReading() {
+  window.speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>

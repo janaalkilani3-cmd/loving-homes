@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا | لوفينغ هومز - فندق كلاب هونج كونج</title>
+    <meta name="description" content="اتصل بلوفينغ هومز للحجوزات، الاستفسارات، أو لجدولة جولة في منشأتنا الفاخرة.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- إضافة أنماط للنافذة المنبثقة -->
+    <style>
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        body.dark-mode .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid #444;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #ffd700;
+        }
+
+        .modal-header i {
+            font-size: 50px;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .booking-details {
+            margin: 20px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .detail-value {
+            color: white;
+        }
+
+        .price-calculation {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .total-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd700;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .modal-close:hover {
+            color: #ffd700;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-confirm {
+            background: #ffd700;
+            color: #333;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-confirm:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* زر تحميل PDF */
+        .btn-pdf {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-pdf:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body class="arabic">
+    <!-- Accessibility Controls -->
+    <div class="top-controls">
+        <button onclick="increaseFont()" aria-label="تكبير الخط">A+</button>
+        <button onclick="decreaseFont()" aria-label="تصغير الخط">A-</button>
+        <button onclick="toggleDarkMode()" aria-label="الوضع الداكن">🌙</button>
+        <button onclick="readSelectedText()" aria-label="قراءة النص">🔊</button>
+        <button onclick="stopReading()" aria-label="إيقاف القراءة">⏹</button>
+    </div>
+    
+    <!-- Top Bar with Language Switcher -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info-top">
+                <i class="fas fa-phone"></i> +852 1234 5678
+                <i class="fas fa-envelope"></i> info@lovinghomes.com
+            </div>
+            <div class="language-switcher">
+                <a href="contact.html" id="lang-en">EN</a>
+                <a href="contact-ar.html" id="lang-ar" class="active">العربية</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="لوفينغ هومز - الشعار">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="ar.html">الرئيسية</a></li>
+                    <li><a href="services-ar.html">الخدمات</a></li>
+                    <li><a href="packages-ar.html">الباقات</a></li>
+                    <li><a href="contact-ar.html" class="active">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Title -->
+    <section class="page-header" style="background: linear-gradient(rgba(183,110,99,0.9), rgba(183,110,99,0.9)), url('images/contact-dog.jpg'); background-size: cover;">
+        <div class="container">
+            <h1>اتصل بنا</h1>
+            <p>نحن هنا للإجابة على جميع أسئلتك ومساعدة كلبك في تجربة الحياة الفاخرة</p>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h3>تواصل معنا</h3>
+                    <p>لديك أسئلة عن خدماتنا أو تريد حجز باقة؟ نحن هنا للمساعدة!</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>زرنا</h4>
+                                <p>123 شارع الكلاب السعيدة<br>هونج كونج</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>اتصل بنا</h4>
+                                <p>+852 1234 5678<br>متاح 24/7</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>راسلنا</h4>
+                                <p>info@lovinghomes.com<br>bookings@lovinghomes.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>ساعات العمل</h4>
+                                <p>السبت - الجمعة: 24/7<br>مفتوح طوال العام</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-media">
+                        <h4>تابعنا</h4>
+                        <div class="social-links">
+                            <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3>أرسل لنا رسالة</h3>
+                    
+                    <form onsubmit="sendForm(event)">
+                        <div class="form-group">
+                            <input type="text" id="contact-name" name="name" placeholder="الاسم" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" id="contact-email" name="email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="tel" id="contact-phone" name="phone" placeholder="رقم الهاتف">
+                        </div>
+                        
+                        <div class="form-group">
+                            <select id="contact-service" name="service">
+                                <option value="">اختر الخدمة المطلوبة</option>
+                                <option value="boarding">إقامة</option>
+                                <option value="spa">سبا وحلاقة</option>
+                                <option value="daycare">رعاية يومية</option>
+                                <option value="veterinary">رعاية بيطرية</option>
+                                <option value="custom">باقة مخصصة</option>
+                                <option value="tour">جدولة جولة</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea id="contact-message" name="message" placeholder="رسالتك" required rows="5"></textarea>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="terms" required>
+                                <span>أوافق على الشروط والأحكام</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="map-section">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29527.25376877305!2d114.1697!3d22.3193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDE5JzE5LjUiTiAxMTTCsDEwJzEwLjkiRQ!5e0!3m2!1sen!2shk!4v1620000000000!5m2!1sen!2shk" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy"
+                title="موقع لوفينغ هومز">
+        </iframe>
+    </section>
+    
+    <!-- Quick Booking Section -->
+    <section class="quick-booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>استفسار حجز سريع</h2>
+                <p>أخبرنا عن كلبك وسنعود إليك خلال 24 ساعة</p>
+            </div>
+            
+            <div class="booking-form-container">
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="quick-name" name="name" placeholder="اسمك" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="quick-email" name="email" placeholder="بريدك الإلكتروني" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="quick-dogname" name="dog_name" placeholder="اسم الكلب" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="quick-breed" name="breed" placeholder="سلالة الكلب">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="date" id="quick-checkin" name="checkin" placeholder="تاريخ الوصول" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="quick-checkout" name="checkout" placeholder="تاريخ المغادرة" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <select id="quick-package" name="package" required>
+                            <option value="">اختر الباقة</option>
+                            <option value="day">باقة اليوم ($300 / يوم)</option>
+                            <option value="classic">الباقة الكلاسيكية ($500 / يوم)</option>
+                            <option value="premium">الباقة المميزة ($800 / يوم)</option>
+                            <option value="custom">باقة مخصصة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="quick-requirements" name="requirements" placeholder="متطلبات خاصة أو أسئلة" rows="4"></textarea>
+                    </div>
+                    
+                    <button type="button" onclick="showBookingPopup()" class="btn btn-primary">عرض تفاصيل الحجز</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal Popup -->
+    <div id="bookingModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            
+            <div class="modal-header">
+                <i class="fas fa-paw"></i>
+                <h2>تأكيد الحجز</h2>
+                <p>تفاصيل حجز كلبك في لوفينغ هومز</p>
+            </div>
+            
+            <div class="booking-details" id="bookingDetails">
+                <!-- سيتم ملء التفاصيل هنا عن طريق JavaScript -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-confirm" onclick="confirmBooking()">تأكيد الحجز</button>
+                <button class="btn-pdf" onclick="downloadPDF()">
+                    <i class="fas fa-file-pdf"></i> تحميل PDF
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>لوفينغ هومز</h4>
+                    <p>أفخم فندق ومنتجع للكلاب في هونج كونج، نقدم رعاية استثنائية وراحة لكلابك الحبيبة.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="ar.html">الرئيسية</a></li>
+                        <li><a href="services-ar.html">الخدمات</a></li>
+                        <li><a href="packages-ar.html">الباقات</a></li>
+                        <li><a href="contact-ar.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>الخدمات</h4>
+                    <ul>
+                        <li><a href="services-ar.html#spa">سبا فاخر</a></li>
+                        <li><a href="services-ar.html#grooming">حلاقة</a></li>
+                        <li><a href="services-ar.html#veterinary">رعاية بيطرية</a></li>
+                        <li><a href="services-ar.html#outdoor">مراعي خارجية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>معلومات الاتصال</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 شارع الكلاب السعيدة، هونج كونج</li>
+                        <li><i class="fas fa-phone"></i> +852 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@lovinghomes.com</li>
+                        <li><i class="fas fa-clock"></i> مفتوح 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 لوفينغ هومز. جميع الحقوق محفوظة | فندق كلاب فاخر هونج كونج</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Font size control
+        let currentFontSize = localStorage.getItem("fontSize") 
+            ? parseInt(localStorage.getItem("fontSize")) 
+            : 16;
+
+        document.body.style.fontSize = currentFontSize + "px";
+
+        // Load dark mode preference
+        window.onload = function() {
+            if (localStorage.getItem("darkMode") === "enabled") {
+                document.body.classList.add("dark-mode");
+            }
+        };
+
+        // Increase font size
+        function increaseFont() {
+            currentFontSize += 2;
+            document.body.style.fontSize = currentFontSize + "px";
+            localStorage.setItem("fontSize", currentFontSize);
+        }
+
+        // Decrease font size
+        function decreaseFont() {
+            if (currentFontSize > 12) {
+                currentFontSize -= 2;
+                document.body.style.fontSize = currentFontSize + "px";
+                localStorage.setItem("fontSize", currentFontSize);
+            }
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("darkMode", "enabled");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+            }
+        }
+
+        // Read selected text
+        function readSelectedText() {
+            const selectedText = window.getSelection().toString();
+            if (selectedText) {
+                const speech = new SpeechSynthesisUtterance(selectedText);
+                speech.lang = "ar-SA";
+                window.speechSynthesis.speak(speech);
+            } else {
+                alert("حدد النص أولاً");
+            }
+        }
+
+        // Stop reading
+        function stopReading() {
+            window.speechSynthesis.cancel();
+        }
+
+        // Send form function
+        function sendForm(event) {
+            event.preventDefault();
+            alert("تم إرسال رسالتك بنجاح!");
+        }
+
+        // دالة عرض نافذة الحجز
+        function showBookingPopup() {
+            // التحقق من تعبئة الحقول المطلوبة
+            const name = document.getElementById('quick-name').value;
+            const email = document.getElementById('quick-email').value;
+            const dogName = document.getElementById('quick-dogname').value;
+            const breed = document.getElementById('quick-breed').value || 'غير محدد';
+            const checkin = document.getElementById('quick-checkin').value;
+            const checkout = document.getElementById('quick-checkout').value;
+            const packageSelect = document.getElementById('quick-package');
+            const selectedPackage = packageSelect.options[packageSelect.selectedIndex].text;
+            const requirements = document.getElementById('quick-requirements').value || 'لا يوجد';
+
+            if (!name || !email || !dogName || !checkin || !checkout || !packageSelect.value) {
+                alert('الرجاء تعبئة جميع الحقول المطلوبة');
+                return;
+            }
+
+            // حساب عدد الأيام والسعر
+            const startDate = new Date(checkin);
+            const endDate = new Date(checkout);
+            const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+            
+            // حساب السعر حسب الباقة المختارة
+            let pricePerDay = 0;
+            if (packageSelect.value === 'day') pricePerDay = 300;
+            else if (packageSelect.value === 'classic') pricePerDay = 500;
+            else if (packageSelect.value === 'premium') pricePerDay = 800;
+            else pricePerDay = 400; // سعر افتراضي للباقة المخصصة
+            
+            const totalPrice = days * pricePerDay;
+
+            // إنشاء محتوى النافذة المنبثقة
+            const bookingDetails = `
+                <div class="detail-row">
+                    <span class="detail-label">👤 اسمك:</span>
+                    <span class="detail-value">${name}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📧 البريد الإلكتروني:</span>
+                    <span class="detail-value">${email}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🐕 اسم الكلب:</span>
+                    <span class="detail-value">${dogName}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🐕 سلالة الكلب:</span>
+                    <span class="detail-value">${breed}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📅 تاريخ الوصول:</span>
+                    <span class="detail-value">${checkin}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📅 تاريخ المغادرة:</span>
+                    <span class="detail-value">${checkout}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📦 الباقة:</span>
+                    <span class="detail-value">${selectedPackage}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">✏️ متطلبات خاصة:</span>
+                    <span class="detail-value">${requirements}</span>
+                </div>
+                
+                <div class="price-calculation">
+                    <h4 style="color: #ffd700; margin-bottom: 15px;">تفاصيل السعر:</h4>
+                    <div class="price-row">
+                        <span>عدد أيام الإقامة:</span>
+                        <span>${days} يوم</span>
+                    </div>
+                    <div class="price-row">
+                        <span>سعر اليوم الواحد:</span>
+                        <span>$${pricePerDay}</span>
+                    </div>
+                    <div class="total-price">
+                        <span>الإجمالي:</span>
+                        <span>$${totalPrice}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('bookingDetails').innerHTML = bookingDetails;
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        // دالة إغلاق النافذة المنبثقة
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        // دالة تأكيد الحجز
+        function confirmBooking() {
+            alert('تم تأكيد حجزك بنجاح! سيتم التواصل معك قريباً');
+            closeModal();
+            document.getElementById('bookingForm').reset();
+        }
+
+        // دالة تحميل PDF
+        function downloadPDF() {
+            alert('جاري تحميل ملف PDF...');
+            // هنا يمكن إضافة كود إنشاء ملف PDF
+        }
+
+        // إغلاق النافذة المنبثقة عند الضغط خارجها
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+    <script src="https://code.responsivevoice.org/responsivevoice.js"></script>
+</body>
+</html>
